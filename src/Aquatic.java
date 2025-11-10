@@ -1,6 +1,6 @@
 package tn.esprit.gestionzoo.entities;
 
-public abstract class Aquatic extends Animal { // 🔹 Classe abstraite
+public abstract class Aquatic extends Animal implements Carnivore<Food> {
     protected String habitat;
 
     public Aquatic(String family, String name, int age, boolean isMammal, String habitat) {
@@ -8,7 +8,6 @@ public abstract class Aquatic extends Animal { // 🔹 Classe abstraite
         this.habitat = habitat;
     }
 
-    // 🔹 Méthode abstraite : doit être redéfinie par toutes les classes filles
     public abstract void swim();
 
     public String getHabitat() {
@@ -30,5 +29,10 @@ public abstract class Aquatic extends Animal { // 🔹 Classe abstraite
         return this.getName().equalsIgnoreCase(other.getName())   // ✅ utilise getName()
                 && this.getAge() == other.getAge()                // ✅ utilise getAge()
                 && this.habitat.equalsIgnoreCase(other.getHabitat());
+    }
+
+    @Override
+    public void eatMeat(Food meat) {
+        System.out.println("🐟 " + getName() + " is eating meat: " + meat);
     }
 }

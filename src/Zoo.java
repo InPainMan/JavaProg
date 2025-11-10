@@ -18,7 +18,6 @@ public class Zoo {
         this.count = 0;
     }
 
-    // 🔹 Nouvelle version avec exceptions
     public void addAnimal(Animal animal) throws ZooFullException, InvalidAgeException {
 
         if (animal.getAge() < 0) {

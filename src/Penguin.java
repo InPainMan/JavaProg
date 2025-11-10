@@ -14,6 +14,11 @@ public class Penguin extends Aquatic {
 
     @Override
     public void swim() {
-        System.out.println("🐧 Le pingouin " + getName() + " plonge jusqu’à " + swimmingDepth + " mètres !");
+        System.out.println("🐧 Le pingouin " + getName() + " plonge jusqu'à " + swimmingDepth + " mètres !");
+    }
+
+    @Override
+    public void eatMeat(Food meat) {
+        System.out.println("🐧 " + getName() + " the penguin is eating fish: " + meat);
     }
 }
