@@ -1,27 +1,22 @@
 package tn.esprit.employee;
 
-//
-// Source code recreated from a .class file by IntelliJ IDEA
-// (powered by FernFlower decompiler)
-//
-
 import java.util.Objects;
 
 public class Employe implements Comparable<Employe> {
     private int id;
     private String nom;
     private String prenom;
-    private String departement;
+    private String nomDepartement;
     private int grade;
 
     public Employe() {
     }
 
-    public Employe(int id, String nom, String prenom, String departement, int grade) {
+    public Employe(int id, String nom, String prenom, String nomDepartement, int grade) {
         this.id = id;
         this.nom = nom;
         this.prenom = prenom;
-        this.departement = departement;
+        this.nomDepartement = nomDepartement;
         this.grade = grade;
     }
 
@@ -49,12 +44,12 @@ public class Employe implements Comparable<Employe> {
         this.prenom = prenom;
     }
 
-    public String getDepartement() {
-        return this.departement;
+    public String getNomDepartement() {
+        return this.nomDepartement;
     }
 
-    public void setDepartement(String departement) {
-        this.departement = departement;
+    public void setNomDepartement(String nomDepartement) {
+        this.nomDepartement = nomDepartement;
     }
 
     public int getGrade() {
@@ -81,7 +76,7 @@ public class Employe implements Comparable<Employe> {
     }
 
     public String toString() {
-        return "Employe{id=" + this.id + ", nom='" + this.nom + "', prenom='" + this.prenom + "', departement='" + this.departement + "', grade=" + this.grade + "}";
+        return "Employe{id=" + this.id + ", nom='" + this.nom + " " + this.prenom + "', nomDepartement='" + this.nomDepartement + "', grade=" + this.grade + "}";
     }
 
     public int compareTo(Employe other) {

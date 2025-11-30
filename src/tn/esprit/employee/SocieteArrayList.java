@@ -17,7 +17,6 @@ public class SocieteArrayList implements IGestion<Employe> {
                 return true;
             }
         }
-
         return false;
     }
 
@@ -33,7 +32,6 @@ public class SocieteArrayList implements IGestion<Employe> {
         for(Employe e : this.listeEmployes) {
             System.out.println(e);
         }
-
     }
 
     public void trierEmployeParId() {
@@ -41,6 +39,10 @@ public class SocieteArrayList implements IGestion<Employe> {
     }
 
     public void trierEmployeParNomDépartementEtGrade() {
-        Collections.sort(this.listeEmployes, Comparator.comparing(Employe::getNom).thenComparing(Employe::getDepartement).thenComparingInt(Employe::getGrade));
+        // CORRECTION : Utiliser getNomDepartement() au lieu de getDepartment()
+        Collections.sort(this.listeEmployes,
+                Comparator.comparing(Employe::getNom)
+                        .thenComparing(Employe::getNomDepartement)  // ← CORRIGÉ ICI
+                        .thenComparingInt(Employe::getGrade));
     }
 }
